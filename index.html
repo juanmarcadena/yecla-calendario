@@ -343,10 +343,10 @@
         <td class="date">Sáb 7 Nov</td><td><span class="me">Peyoteros</span> vs <span class="opp">Málaga</span></td><td class="time">09:00</td><td>8</td></tr>
       <tr data-date="2026-11-21" data-j="13" data-time="11:00" data-ha="away" data-field="2" data-opp="Sahara">
         <td class="date">Sáb 21 Nov</td><td><span class="me">Peyoteros</span> vs <span class="opp">Sahara</span></td><td class="time">11:00</td><td>2</td></tr>
-      <tr data-date="2026-11-28" data-j="14" data-time="11:00" data-ha="away" data-field="3" data-opp="Palma">
-        <td class="date">Sáb 28 Nov</td><td><span class="me">Peyoteros</span> vs <span class="opp">Palma</span></td><td class="time">11:00</td><td>3</td></tr>
-      <tr data-date="2026-12-05" data-j="15" data-ha="away" data-opp="Cantabria">
-        <td class="date">Sáb 5 Dic</td><td><span class="me">Peyoteros</span> vs <span class="opp">Cantabria</span></td><td class="time"><span class="tbd">Por confirmar</span></td><td>—</td></tr>
+      <tr data-date="2026-12-05" data-j="14" data-time="11:00" data-ha="away" data-field="3" data-opp="Palma">
+        <td class="date">Sáb 5 Dic</td><td><span class="me">Peyoteros</span> vs <span class="opp">Palma</span></td><td class="time">11:00</td><td>3</td></tr>
+      <tr data-date="2026-12-12" data-j="15" data-ha="away" data-opp="Cantabria">
+        <td class="date">Sáb 12 Dic</td><td><span class="me">Peyoteros</span> vs <span class="opp">Cantabria</span></td><td class="time"><span class="tbd">Por confirmar</span></td><td>—</td></tr>
     </tbody>
   </table>
 
@@ -404,9 +404,9 @@
 
 <script>
 (function(){
-  // Results/calendar backend (Val.town). Set to enable live results + standings + editing.
+  // Results/calendar backend (peyoteros-server on Juan's Mac, via Tailscale Funnel). Set to enable live results + standings + editing.
   // When empty, the page falls back to the static GitHub .ics with no results.
-  var DATA_URL = "https://talc_eerier9q--3f23e834a10a11f1a5ac1607ee4eb77e.web.val.run";
+  var DATA_URL = "https://juan-martins-macbook-air-3.tail461791.ts.net:8443";
   // Scraped league standings (ADECMAC). Set to enable the full division table.
   var LEAGUE_URL = "league.json";
 
@@ -600,7 +600,7 @@
   var TAG="peyoteros";        // tag applied to uploads & used to list them
   var PIN="peyoteros2026";    // team PIN for the UNSIGNED fallback (client-side only)
   // --- Secure signed uploads (real lock): set WORKER_URL to your Cloudflare Worker to enable ---
-  var WORKER_URL="https://talc_eerier9q--8c4b9c54a10211f1a5f71607ee4eb77e.web.val.run"; // Val.town signer
+  var WORKER_URL="https://juan-martins-macbook-air-3.tail461791.ts.net:8443/sign"; // peyoteros-server signer
   var APIKEY="363733675397172"; // Cloudinary API key (public; not the secret)
 
   var GH_API="https://api.github.com/repos/juanmarcadena/yecla-calendario/contents/photos";
