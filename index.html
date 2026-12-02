@@ -230,6 +230,27 @@
   table.league tr.us td:first-child{box-shadow:inset 3px 0 0 var(--red)}
   .league-upd{color:var(--mut);font-size:.72rem;margin:8px 4px 0}
 
+  /* saved lineup: chip in fixture row + read-only view */
+  .xi-chip{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:2px 8px;
+    border-radius:20px;font-size:.66rem;font-weight:800;letter-spacing:.4px;cursor:pointer;
+    background:rgba(91,155,214,.14);color:var(--blue-lt);border:1px solid rgba(91,155,214,.5);
+    vertical-align:middle;white-space:nowrap;transition:background .15s ease,color .15s ease}
+  .xi-chip:hover,.xi-chip:focus-visible{background:var(--blue-deep);color:#fff;outline:none}
+  .lu-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0 0 3px;padding-right:26px}
+  .lu-head .lu-j{font-size:.7rem;font-weight:800;letter-spacing:1px;color:var(--blue-lt);text-transform:uppercase}
+  .lu-head .lu-title{font-size:1.12rem;font-weight:900}
+  .lu-score{font-weight:900;font-variant-numeric:tabular-nums}
+  .lu-score .res{display:inline-block;font-size:.62rem;font-weight:900;border-radius:4px;padding:1px 5px;margin-left:3px;vertical-align:middle}
+  .lu-score .res.w{background:rgba(119,176,94,.22);color:#8fd06f}
+  .lu-score .res.d{background:#1b2f44;color:var(--mut)}
+  .lu-score .res.l{background:rgba(224,52,43,.2);color:var(--red-lt)}
+  .lu-meta{color:var(--mut);font-size:.82rem;margin:0 0 12px}
+  .lu-pitch{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .lu-actions{display:flex;gap:8px;margin-top:13px}
+  .lu-actions a{flex:1;text-align:center;text-decoration:none;border:1px solid transparent;
+    background:var(--blue-deep);color:#fff;border-radius:10px;padding:11px;font-weight:700;font-size:.86rem}
+  .lu-actions a:hover{filter:brightness(1.12)}
+
   /* lineup builder entry */
   .lineup-cta{display:flex;align-items:center;gap:14px;margin:26px 0 6px;padding:16px 18px;
     text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;
@@ -402,6 +423,17 @@
   </div>
 </div>
 
+<div class="modal" id="luModal" role="dialog" aria-modal="true" aria-label="Alineación del partido">
+  <div class="modal-card">
+    <button class="modal-close" id="luClose" aria-label="Cerrar">✕</button>
+    <div class="lu-head"><span class="lu-j" id="luJ"></span><span class="lu-title" id="luTitle"></span><span class="lu-score" id="luScore"></span></div>
+    <p class="lu-meta" id="luMeta"></p>
+    <div class="lu-pitch" id="luPitch"></div>
+    <div class="lu-actions"><a id="luEdit" href="alineacion.html">✏️ Editar esta alineación</a></div>
+  </div>
+</div>
+
+<script src="lineup.js"></script>
 <script>
 (function(){
   // Results/calendar backend (peyoteros-server on Juan's Mac, via Tailscale Funnel). Set to enable live results + standings + editing.
@@ -460,6 +492,7 @@
   var FIXROWS=[].slice.call(document.querySelectorAll("#fixtures tbody tr"))
     .filter(function(tr){ return tr.dataset.j && !tr.dataset.bye; });
   var CURRENT={};             // results by jornada, e.g. {"3":{ph:3,pa:2}}
+  var LINEUPS={};             // saved lineups by key, e.g. {"3":{formation,assign,at}}
   var SESSION_PIN=null;       // remembered for the modal session
   var resultsBtn=document.getElementById("resultsBtn");
   var resModal=document.getElementById("resModal");
@@ -541,6 +574,47 @@
         else alert("No se pudo guardar. Revisa tu conexión.");
       });
   }
+  /* ---- saved lineups: chip on the row + read-only view ---- */
+  var luModal=document.getElementById("luModal");
+  function paintLineupChips(){
+    FIXROWS.forEach(function(tr){
+      var j=tr.dataset.j, cell=tr.children[1];
+      var existing=cell.querySelector(".xi-chip");
+      if(LINEUPS[j] && window.PEYO){
+        if(!existing){
+          var chip=document.createElement("span");
+          chip.className="xi-chip"; chip.tabIndex=0; chip.setAttribute("role","button");
+          chip.innerHTML="👕 XI";
+          chip.title="Ver alineación";
+          chip.addEventListener("click",function(e){ e.stopPropagation(); openLineup(j); });
+          chip.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLineup(j); } });
+          cell.appendChild(chip);
+        }
+      } else if(existing){ existing.remove(); }
+    });
+  }
+  function openLineup(j){
+    var lu=LINEUPS[j]; if(!lu || !window.PEYO) return;
+    var tr=document.querySelector('#fixtures tr[data-j="'+j+'"]');
+    var opp=tr?tr.dataset.opp:"", r=CURRENT[j];
+    document.getElementById("luJ").textContent="Jornada "+j;
+    document.getElementById("luTitle").textContent="Peyoteros vs "+opp;
+    var sc=document.getElementById("luScore");
+    if(r){ var cls=r.ph>r.pa?"w":(r.ph<r.pa?"l":"d"), ltr=r.ph>r.pa?"G":(r.ph<r.pa?"P":"E");
+      sc.innerHTML=r.ph+"–"+r.pa+' <span class="res '+cls+'">'+ltr+'</span>'; }
+    else sc.innerHTML="";
+    var meta=[]; if(lu.formation) meta.push("Formación "+lu.formation);
+    meta.push(PEYO.count(lu.assign)+" titulares");
+    if(lu.at){ try{ meta.push("actualizada "+new Date(lu.at).toLocaleDateString("es-MX",{day:"numeric",month:"short"})); }catch(e){} }
+    document.getElementById("luMeta").textContent=meta.join(" · ");
+    document.getElementById("luPitch").innerHTML=PEYO.pitchSVG(lu.formation, lu.assign, {});
+    document.getElementById("luEdit").href="alineacion.html#j="+j;
+    luModal.classList.add("show");
+  }
+  document.getElementById("luClose").addEventListener("click",function(){ luModal.classList.remove("show"); });
+  luModal.addEventListener("click",function(e){ if(e.target===luModal) luModal.classList.remove("show"); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") luModal.classList.remove("show"); });
+
   function openModal(){
     if(!SESSION_PIN){
       var p=prompt("PIN del equipo para editar resultados:");
@@ -558,9 +632,11 @@
     document.addEventListener("keydown",function(e){ if(e.key==="Escape") resModal.classList.remove("show"); });
     fetch(DATA_URL).then(function(r){ return r.json(); }).then(function(d){
       CURRENT=d.results||{};
+      LINEUPS=d.lineups||{};
       FIXROWS.forEach(function(tr){ if(CURRENT[tr.dataset.j]) paintRow(tr, CURRENT[tr.dataset.j]); });
       renderStandings(d.standings);
       renderLastResult();
+      paintLineupChips();
     }).catch(function(){});
   }
 

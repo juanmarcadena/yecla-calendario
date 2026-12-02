@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alineación — Peyoteros</title>
-<meta name="description" content="Arma la alineación de los Peyoteros: elige formación, coloca jugadores del plantel y comparte la imagen.">
+<meta name="description" content="Arma la alineación de los Peyoteros por partido: elige formación, coloca jugadores del plantel, guárdala para el equipo y compártela.">
 <meta name="theme-color" content="#12293f">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
   :root{
     --bg1:#12293f; --bg2:#0b1826; --blue:#3f7cb5; --blue-lt:#5b9bd6; --blue-deep:#1c3d5c;
     --grass1:#1f7a43; --grass2:#186235; --red:#e0342b; --card:#16324c; --line:#274a68; --ink:#eaf1f8; --mut:#9fb4c9;
+    --ok:#3fbf7f;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -23,11 +24,20 @@
   a{color:var(--blue-lt)}
   .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-size:.86rem;margin-bottom:12px}
   .back:hover{color:var(--ink)}
-  .top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .top{display:flex;align-items:center;gap:13px;margin-bottom:16px}
   .top img{width:52px;height:52px;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.45)}
   .top h1{font-size:1.4rem;font-weight:900;letter-spacing:2px;margin:0;line-height:1}
   .top p{margin:3px 0 0;color:var(--mut);font-size:.8rem}
-  .controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+
+  .matchbar{margin-bottom:10px}
+  .matchbar label{display:block;font-size:.7rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin:0 2px 5px}
+  .matchsel{width:100%;background:linear-gradient(180deg,var(--blue-deep),#173653);color:#fff;
+    border:1px solid var(--blue);border-radius:12px;padding:13px 14px;font-weight:800;font-size:1.02rem;
+    appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(180deg,var(--blue-deep),#173653),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%235b9bd6' stroke-width='2' fill='none'/></svg>");
+    background-repeat:no-repeat,no-repeat;background-position:0 0,right 14px center;background-size:100% 100%,12px 8px}
+
+  .controls{display:flex;gap:8px;margin:12px 0}
   .sel{flex:1;min-width:120px;background:var(--card);color:var(--ink);border:1px solid var(--line);
     border-radius:11px;padding:12px;font-weight:700;font-size:1rem}
   .btn{background:var(--blue-deep);color:#fff;border:1px solid var(--line);border-radius:11px;
@@ -35,17 +45,22 @@
   .btn:hover{filter:brightness(1.12)}
   .btn.primary{background:linear-gradient(180deg,var(--blue-lt),var(--blue));border-color:transparent}
   .btn.ghost{background:transparent;color:var(--mut)}
-  .btn:focus-visible,.sel:focus-visible,.pl:focus-visible{outline:3px solid var(--blue-lt);outline-offset:2px}
+  .btn:disabled{opacity:.55;cursor:default;filter:none}
+  .btn:focus-visible,.sel:focus-visible,.matchsel:focus-visible,.pl:focus-visible{outline:3px solid var(--blue-lt);outline-offset:2px}
+
   #pitchWrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.4)}
   svg{display:block;width:100%;height:auto}
-  .slot{cursor:pointer}
-  .slot .jersey{fill:var(--blue);stroke:#fff;stroke-width:.5}
-  .slot.empty .jersey{fill:rgba(255,255,255,.09);stroke:rgba(255,255,255,.55);stroke-dasharray:1.6 1.4}
-  .slot .num{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-family:Arial,sans-serif}
-  .slot .nm{fill:#fff;text-anchor:middle;font-weight:700;font-family:Arial,sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.55}
-  .share{display:flex;gap:8px;margin-top:12px}
+
+  .savebar{display:flex;align-items:center;gap:11px;margin-top:12px}
+  .savebar .btn{flex:1}
+  .savestat{font-size:.8rem;color:var(--mut);white-space:nowrap;min-width:96px;text-align:right}
+  .savestat.dirty{color:var(--blue-lt)}
+  .savestat.ok{color:var(--ok)}
+
+  .share{display:flex;gap:8px;margin-top:9px}
   .share .btn{flex:1}
   .hint{color:var(--mut);font-size:.78rem;text-align:center;margin:12px 6px 0;line-height:1.5}
+
   .sheet{position:fixed;inset:0;background:rgba(4,10,17,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
     display:none;align-items:flex-end;justify-content:center;z-index:20}
   .sheet.show{display:flex}
@@ -58,6 +73,10 @@
   .pl .n{width:32px;text-align:center;font-weight:900;font-size:1.02rem;color:var(--blue-lt)}
   .pl.used{opacity:.4}
   .pl .used-tag{margin-left:auto;font-size:.68rem;color:var(--mut)}
+  .pl .full b{font-weight:800}
+  .pl-search{width:100%;box-sizing:border-box;margin:0 0 8px;padding:11px 12px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+  .pl-none{color:var(--mut);font-size:.85rem;text-align:center;padding:14px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -66,7 +85,12 @@
   <a class="back" href="./">← Volver a Peyoteros</a>
   <div class="top">
     <img src="logo.png" alt="Escudo Peyoteros">
-    <div><h1>ALINEACIÓN</h1><p>Elige formación · toca una posición · comparte</p></div>
+    <div><h1>ALINEACIÓN</h1><p>Elige el partido · arma el 11 · guárdalo para el equipo</p></div>
+  </div>
+
+  <div class="matchbar">
+    <label for="matchSel">Alineación para</label>
+    <select class="matchsel" id="matchSel" aria-label="Partido"></select>
   </div>
 
   <div class="controls">
@@ -76,11 +100,16 @@
 
   <div id="pitchWrap"></div>
 
+  <div class="savebar">
+    <button class="btn primary" id="saveBtn">💾 Guardar alineación</button>
+    <span class="savestat" id="saveStatus"></span>
+  </div>
+
   <div class="share">
-    <button class="btn primary" id="shareBtn">📲 Compartir</button>
+    <button class="btn" id="shareBtn">📲 Compartir</button>
     <button class="btn" id="dlBtn">⬇️ Descargar</button>
   </div>
-  <p class="hint">Se guarda en este dispositivo. Comparte la imagen directo al grupo de WhatsApp.</p>
+  <p class="hint">Guardar la deja fija para todo el equipo y aparece en el partido. Compartir manda la imagen al grupo.</p>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Elegir jugador">
@@ -90,120 +119,195 @@
       <button class="btn ghost" id="removeBtn" hidden>Quitar</button>
       <button class="btn ghost" id="sheetClose">✕</button>
     </div>
+    <input class="pl-search" id="plSearch" type="search" placeholder="Buscar por nombre, apellido o número" autocomplete="off" aria-label="Buscar jugador">
     <div id="rosterList"></div>
   </div>
 </div>
 
+<script src="lineup.js"></script>
 <script>
-const ROSTER=[
- {n:1,name:"Alexis Becerra"},{n:2,name:"Alberto Cornelio"},{n:4,name:"Alberto Bretón"},{n:5,name:"José Saborit"},
- {n:6,name:"Tomás Martínez"},{n:7,name:"Edgar Zapata"},{n:8,name:"Fernando Reséndiz"},{n:9,name:"Francisco Zaldívar"},
- {n:10,name:"José A. Morales"},{n:11,name:"David Alejandre"},{n:12,name:"Leonardo Lugo"},{n:13,name:"Marcos Balbuena"},
- {n:14,name:"Alberto Galeana"},{n:16,name:"Alejandro Ruan"},{n:17,name:"Alejandro Paz"},{n:18,name:"Fernando Alonso"},
- {n:19,name:"Rodrigo Paz"},{n:25,name:"Juan M. Cadena"},{n:27,name:"Jaime Cabrera"},{n:28,name:"René Come"},
- {n:29,name:"Daniel Zaldívar"},{n:30,name:"Camilo Lugo"},{n:32,name:"Óscar Sandín"},{n:33,name:"Luis González"},
- {n:34,name:"Blas Castillo"},{n:44,name:"Kevin De La Rosa"},{n:46,name:"David Hernández"},{n:47,name:"Angelus Hidalgo"},
- {n:50,name:"Andrés Benítez"},{n:51,name:"Moisés Ramírez"},{n:52,name:"Rodrigo Barrales"},{n:54,name:"Sam Smith"},
- {n:57,name:"Víctor Muñoz"},{n:60,name:"Víctor Alfaro"},{n:66,name:"Luis Islas"},{n:71,name:"Edson Valencia"},
- {n:77,name:"José D. Sánchez"},{n:80,name:"Cristian Lugo"},{n:82,name:"Eduardo Gomora"},{n:85,name:"Luis Valle"},
- {n:88,name:"José A. Jara"},{n:90,name:"Diego Moreno"},{n:91,name:"Emmanuel Vivanco"},{n:99,name:"Roberto Moreno"},
-];
-const FORMATIONS={
- "4-4-2":  [[50,90],[16,72],[39,75],[61,75],[84,72],[16,48],[39,50],[61,50],[84,48],[39,25],[61,25]],
- "4-3-3":  [[50,90],[16,72],[39,75],[61,75],[84,72],[30,52],[50,55],[70,52],[20,27],[50,22],[80,27]],
- "4-2-3-1":[[50,90],[16,73],[39,76],[61,76],[84,73],[36,58],[64,58],[22,38],[50,40],[78,38],[50,20]],
- "3-5-2":  [[50,90],[28,74],[50,76],[72,74],[12,52],[33,54],[50,56],[67,54],[88,52],[39,26],[61,26]],
- "5-3-2":  [[50,90],[12,72],[31,75],[50,76],[69,75],[88,72],[31,50],[50,52],[69,50],[39,26],[61,26]],
-};
-const W=100,H=150, LS="peyoteros_lineup";
-let assign={}, formation="4-3-3", currentSlot=null;
-const shorten=n=>{const p=n.split(" ");return p[p.length-1];};
+(function(){
+  var DATA_URL="https://juan-martins-macbook-air-3.tail461791.ts.net:8443";
+  var FORMATIONS=PEYO.FORMATIONS, ROSTER=PEYO.ROSTER;
+  var MONTHS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
-// restore from localStorage
-try{ const s=JSON.parse(localStorage.getItem(LS)||"{}"); if(s.formation&&FORMATIONS[s.formation]){formation=s.formation;} if(s.assign){assign=s.assign;} }catch(e){}
-function save(){ try{ localStorage.setItem(LS, JSON.stringify({formation,assign})); }catch(e){} }
+  var LINEUPS={};            // from server: {base:{formation,assign,at}, "3":{...}}
+  var FIXTURES=[];           // from server: [{j,date,opp,time,field}]
+  var sel="base";            // current selection key ("base" or jornada number as string)
+  var formation="4-3-3", assign={}, currentSlot=null, dirty=false, PIN=null;
+  var savedPref=null; try{ savedPref=localStorage.getItem("peyoteros_lineup_sel"); }catch(e){}  // read before any render writes it
 
-function pitchSVG(coords){
-  let s=`<svg id="pitch" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-  s+=`<rect width="${W}" height="${H}" fill="#186235"/>`;
-  for(let i=0;i<8;i++){if(i%2)s+=`<rect x="0" y="${i*H/8}" width="${W}" height="${H/8}" fill="#1f7a43"/>`;}
-  const L='stroke="rgba(255,255,255,.72)" stroke-width="0.5" fill="none"';
-  s+=`<rect x="3" y="3" width="${W-6}" height="${H-6}" ${L}/>`;
-  s+=`<line x1="3" y1="${H/2}" x2="${W-3}" y2="${H/2}" ${L}/>`;
-  s+=`<circle cx="${W/2}" cy="${H/2}" r="11" ${L}/><circle cx="${W/2}" cy="${H/2}" r="0.8" fill="rgba(255,255,255,.72)"/>`;
-  s+=`<rect x="24" y="3" width="52" height="18" ${L}/><rect x="37" y="3" width="26" height="8" ${L}/>`;
-  s+=`<rect x="24" y="${H-21}" width="52" height="18" ${L}/><rect x="37" y="${H-11}" width="26" height="8" ${L}/>`;
-  s+=`<text x="${W/2}" y="8.6" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="3.4" font-weight="bold" font-family="Arial">PEYOTEROS · ${formation}</text>`;
-  coords.forEach((c,i)=>{
-    const x=c[0],y=c[1]/100*H;
-    const p=assign[i]!=null?ROSTER.find(r=>r.n===assign[i]):null;
-    // inline presentation attributes so the exported PNG is self-contained (no reliance on page CSS)
-    s+=`<g class="slot" data-i="${i}" transform="translate(${x},${y})" style="cursor:pointer">`;
-    if(p){
-      s+=`<circle r="6" fill="#3f7cb5" stroke="#ffffff" stroke-width="0.5"/>`;
-      s+=`<text x="0" y="-0.3" font-size="4.6" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="bold" font-family="Arial, sans-serif">${p.n}</text>`;
-      s+=`<text x="0" y="9.6" font-size="3" text-anchor="middle" fill="#ffffff" stroke="rgba(0,0,0,0.6)" stroke-width="0.5" paint-order="stroke" font-weight="bold" font-family="Arial, sans-serif">${shorten(p.name)}</text>`;
-    }else{
-      s+=`<circle r="6" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.55)" stroke-width="0.5" stroke-dasharray="1.6 1.4"/>`;
-      s+=`<text x="0" y="0" font-size="6" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.72)" font-family="Arial, sans-serif">+</text>`;
-    }
-    s+=`</g>`;
-  });
-  return s+`</svg>`;
-}
-function render(){
-  document.getElementById("pitchWrap").innerHTML=pitchSVG(FORMATIONS[formation]);
-  document.querySelectorAll(".slot").forEach(g=>g.addEventListener("click",()=>openSheet(+g.dataset.i)));
-  save();
-}
-function openSheet(i){
-  currentSlot=i;
-  const list=document.getElementById("rosterList");list.innerHTML="";
-  const used=Object.values(assign);
-  ROSTER.forEach(p=>{
-    const isUsed=used.includes(p.n)&&assign[i]!==p.n;
-    const row=document.createElement("div");row.className="pl"+(isUsed?" used":"");row.tabIndex=0;
-    row.innerHTML=`<span class="n">${p.n}</span><span class="full">${p.name}</span>`+(isUsed?'<span class="used-tag">ya alineado</span>':'');
-    row.addEventListener("click",()=>{assign[i]=p.n;closeSheet();render();});
-    list.appendChild(row);
-  });
-  document.getElementById("removeBtn").hidden=assign[i]==null;
-  document.getElementById("sheet").classList.add("show");
-}
-function closeSheet(){document.getElementById("sheet").classList.remove("show");}
-document.getElementById("sheetClose").onclick=closeSheet;
-document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet();});
-document.getElementById("removeBtn").onclick=()=>{if(currentSlot!=null){delete assign[currentSlot];closeSheet();render();}};
-document.getElementById("clearBtn").onclick=()=>{assign={};render();};
+  var $=function(id){return document.getElementById(id);};
+  var draftKey=function(k){return "peyoteros_draft_"+k;};
 
-Object.keys(FORMATIONS).forEach(f=>{const o=document.createElement("option");o.value=f;o.textContent=f;document.getElementById("formation").appendChild(o);});
-document.getElementById("formation").value=formation;
-document.getElementById("formation").onchange=e=>{formation=e.target.value;render();};
+  /* ---- selection + drafts ---- */
+  function loadDraft(k){ try{ return JSON.parse(localStorage.getItem(draftKey(k))||"null"); }catch(e){ return null; } }
+  function saveDraft(){ try{ localStorage.setItem(draftKey(sel), JSON.stringify({formation:formation,assign:assign})); }catch(e){} }
+  function clearDraft(k){ try{ localStorage.removeItem(draftKey(k)); }catch(e){} }
 
-function pngBlob(){
-  return new Promise(res=>{
-    const xml=new XMLSerializer().serializeToString(document.getElementById("pitch"));
-    const src="data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(xml)));
-    const img=new Image();
-    img.onload=()=>{const sc=8,c=document.createElement("canvas");c.width=W*sc;c.height=H*sc;
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(res,"image/png");};
-    img.src=src;
-  });
-}
-document.getElementById("dlBtn").onclick=async()=>{
-  const b=await pngBlob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="alineacion-peyoteros.png";a.click();
-};
-document.getElementById("shareBtn").onclick=async()=>{
-  const b=await pngBlob();
-  const file=new File([b],"alineacion-peyoteros.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file],title:"Alineación Peyoteros",text:"⚽ Alineación de los Peyoteros"}); return; }catch(e){ if(e && e.name==="AbortError") return; }
+  function loadSelection(k){
+    sel=k;
+    try{ localStorage.setItem("peyoteros_lineup_sel", k); }catch(e){}
+    var draft=loadDraft(k);
+    if(draft){ formation=FORMATIONS[draft.formation]?draft.formation:"4-3-3"; assign=draft.assign||{}; dirty=true; }
+    else if(LINEUPS[k]){ formation=FORMATIONS[LINEUPS[k].formation]?LINEUPS[k].formation:"4-3-3"; assign=Object.assign({},LINEUPS[k].assign||{}); dirty=false; }
+    else if(k!=="base" && LINEUPS.base){ formation=FORMATIONS[LINEUPS.base.formation]?LINEUPS.base.formation:"4-3-3"; assign=Object.assign({},LINEUPS.base.assign||{}); dirty=false; } // prefill from base
+    else { formation="4-3-3"; assign={}; dirty=false; }
+    $("formation").value=formation;
+    render();
+    updateStatus();
   }
-  // fallback: download
-  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="alineacion-peyoteros.png";a.click();
-};
 
-render();
+  function updateStatus(){
+    var el=$("saveStatus");
+    if(dirty){ el.textContent="Cambios sin guardar"; el.className="savestat dirty"; }
+    else if(LINEUPS[sel]){
+      var at=LINEUPS[sel].at;
+      var when=""; if(at){ try{ when=" · "+new Date(at).toLocaleDateString("es-MX",{day:"numeric",month:"short"}); }catch(e){} }
+      el.textContent="Guardada ✓"+when; el.className="savestat ok";
+    }
+    else { el.textContent="Sin guardar"; el.className="savestat"; }
+  }
+
+  /* ---- match picker ---- */
+  function matchLabel(f){
+    var d=new Date(f.date+"T00:00:00");
+    var s="J"+f.j+" · vs "+f.opp+" · "+d.getDate()+" "+MONTHS[d.getMonth()];
+    if(RESULTS[f.j]) s+="  ("+RESULTS[f.j].ph+"–"+RESULTS[f.j].pa+")";
+    return s;
+  }
+  var RESULTS={};
+  function buildPicker(){
+    var s=$("matchSel"); s.innerHTML="";
+    var og=document.createElement("optgroup"); og.label="General";
+    var ob=document.createElement("option"); ob.value="base"; ob.textContent="⭐ Plantilla base";
+    og.appendChild(ob); s.appendChild(og);
+    if(FIXTURES.length){
+      var om=document.createElement("optgroup"); om.label="Por partido";
+      FIXTURES.forEach(function(f){
+        var o=document.createElement("option"); o.value=String(f.j);
+        o.textContent=(LINEUPS[f.j]?"✓ ":"")+matchLabel(f);
+        om.appendChild(o);
+      });
+      s.appendChild(om);
+    }
+    s.value=sel;
+  }
+  function defaultSelection(){
+    // explicit #j=N from a match link wins
+    var m=(location.hash||"").match(/j=(\d+)/);
+    if(m && FIXTURES.some(function(f){return String(f.j)===m[1];})) return m[1];
+    // saved preference (captured before boot), else next upcoming match, else base
+    if(savedPref && (savedPref==="base" || FIXTURES.some(function(f){return String(f.j)===savedPref;}))) return savedPref;
+    var today=new Date(); today.setHours(0,0,0,0);
+    var up=FIXTURES.filter(function(f){ return new Date(f.date+"T00:00:00")>=today; })
+                   .sort(function(a,b){ return a.date<b.date?-1:1; })[0];
+    return up?String(up.j):"base";
+  }
+
+  /* ---- pitch ---- */
+  function render(){
+    $("pitchWrap").innerHTML=PEYO.pitchSVG(formation, assign, {interactive:true});
+    document.querySelectorAll(".slot").forEach(function(g){ g.addEventListener("click",function(){ openSheet(+g.dataset.i); }); });
+  }
+  function markDirty(){ dirty=true; saveDraft(); updateStatus(); }
+
+  function openSheet(i){
+    currentSlot=i;
+    var list=$("rosterList"); list.innerHTML="";
+    var used=[]; for(var k in assign) if(assign[k]!=null) used.push(assign[k]);
+    ROSTER.forEach(function(p){
+      var isUsed=used.indexOf(p.n)>-1 && assign[i]!==p.n;
+      var row=document.createElement("div"); row.className="pl"+(isUsed?" used":""); row.tabIndex=0;
+      var nm=PEYO.splitName(p.name);
+      row.dataset.q=fold(p.n+" "+p.name);
+      row.innerHTML='<span class="n">'+p.n+'</span><span class="full">'+nm[0]+' <b>'+nm[1]+'</b></span>'+(isUsed?'<span class="used-tag">ya alineado</span>':'');
+      row.addEventListener("click",function(){ assign[i]=p.n; closeSheet(); render(); markDirty(); });
+      list.appendChild(row);
+    });
+    var none=document.createElement("div"); none.className="pl-none"; none.textContent="Nadie con ese nombre."; none.hidden=true; list.appendChild(none);
+    $("plSearch").value="";
+    $("removeBtn").hidden=assign[i]==null;
+    $("sheet").classList.add("show");
+  }
+  // accent/case-insensitive match on number, first name or last name
+  function fold(t){ return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+  $("plSearch").addEventListener("input",function(){
+    var q=fold(this.value.trim()).split(/\s+/).filter(Boolean), shown=0;
+    document.querySelectorAll("#rosterList .pl").forEach(function(row){
+      var hit=q.every(function(w){ return row.dataset.q.split(" ").some(function(part){ return part.indexOf(w)===0; }); });
+      row.hidden=!hit; if(hit) shown++;
+    });
+    document.querySelector("#rosterList .pl-none").hidden=shown>0;
+  });
+  function closeSheet(){ $("sheet").classList.remove("show"); }
+  $("sheetClose").onclick=closeSheet;
+  $("sheet").addEventListener("click",function(e){ if(e.target.id==="sheet") closeSheet(); });
+  $("removeBtn").onclick=function(){ if(currentSlot!=null){ delete assign[currentSlot]; closeSheet(); render(); markDirty(); } };
+  $("clearBtn").onclick=function(){ assign={}; render(); markDirty(); };
+
+  Object.keys(FORMATIONS).forEach(function(f){ var o=document.createElement("option"); o.value=f; o.textContent=f; $("formation").appendChild(o); });
+  $("formation").value=formation;
+  $("formation").onchange=function(e){ formation=e.target.value; render(); markDirty(); };
+  $("matchSel").onchange=function(e){ loadSelection(e.target.value); };
+
+  /* ---- save to team (val, PIN-gated) ---- */
+  $("saveBtn").onclick=function(){
+    if(PEYO.count(assign)===0){ alert("Coloca al menos un jugador antes de guardar."); return; }
+    if(!PIN){ var p=prompt("PIN del equipo para guardar la alineación:"); if(p===null) return; PIN=p.trim(); }
+    var btn=$("saveBtn"), old=btn.textContent; btn.textContent="Guardando…"; btn.disabled=true;
+    fetch(DATA_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({password:PIN, lkey:sel, lineup:{formation:formation, assign:assign}})})
+      .then(function(r){ if(r.status===401) throw new Error("pin"); if(!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function(d){
+        LINEUPS=d.lineups||{};
+        dirty=false; clearDraft(sel);
+        buildPicker(); $("matchSel").value=sel;
+        btn.textContent="Guardada ✓"; btn.disabled=false; updateStatus();
+        setTimeout(function(){ btn.textContent=old; },1500);
+      })
+      .catch(function(e){
+        btn.textContent=old; btn.disabled=false;
+        if(e.message==="pin"){ PIN=null; alert("PIN incorrecto."); }
+        else alert("No se pudo guardar. Revisa tu conexión.");
+      });
+  };
+
+  /* ---- export / share ---- */
+  function pngBlob(){
+    return new Promise(function(res){
+      var xml=new XMLSerializer().serializeToString($("pitch"));
+      var src="data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(xml)));
+      var img=new Image();
+      img.onload=function(){ var scv=8,c=document.createElement("canvas"); c.width=PEYO.W*scv; c.height=PEYO.H*scv;
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height); c.toBlob(res,"image/png"); };
+      img.src=src;
+    });
+  }
+  function fileName(){ var f=FIXTURES.filter(function(x){return String(x.j)===sel;})[0];
+    return f?("alineacion-J"+f.j+"-"+f.opp.replace(/\s+/g,"")+".png"):"alineacion-peyoteros.png"; }
+  $("dlBtn").onclick=async function(){ var b=await pngBlob(); var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fileName(); a.click(); };
+  $("shareBtn").onclick=async function(){
+    var b=await pngBlob(); var file=new File([b],fileName(),{type:"image/png"});
+    var f=FIXTURES.filter(function(x){return String(x.j)===sel;})[0];
+    var txt=f?("⚽ Alineación Peyoteros vs "+f.opp):"⚽ Alineación de los Peyoteros";
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:"Alineación Peyoteros",text:txt}); return; }catch(e){ if(e&&e.name==="AbortError") return; }
+    }
+    var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=fileName(); a.click();
+  };
+
+  /* ---- boot ---- */
+  buildPicker();               // base-only until data lands
+  loadSelection("base");
+  fetch(DATA_URL).then(function(r){ return r.json(); }).then(function(d){
+    LINEUPS=d.lineups||{}; FIXTURES=(d.fixtures||[]).slice(); RESULTS=d.results||{};
+    FIXTURES.sort(function(a,b){ return a.date<b.date?-1:1; });
+    sel=defaultSelection();
+    buildPicker();
+    loadSelection(sel);
+  }).catch(function(){ /* offline: base-only, local drafts still work */ });
+})();
 </script>
 </body>
 </html>

@@ -14,7 +14,7 @@ Compiten como **Yecla** en ADECMAC Segunda División · Sede: Campos de Fútbol 
 Corre en la Mac de Juan (sustituye a los Vals de Val.town) y se publica con Tailscale Funnel en
 `https://juan-martins-macbook-air-3.tail461791.ts.net:8443`:
 
-- `GET /` y `POST /` — resultados, posiciones, jornadas y alineaciones (`DATA_URL` en `index.html`)
+- `GET /` y `POST /` — resultados, posiciones, jornadas y alineaciones (`DATA_URL` en `index.html` y `alineacion.html`)
 - `GET /peyoteros.ics` — calendario suscrito (`webcal://juan-martins-macbook-air-3.tail461791.ts.net:8443/peyoteros.ics`)
 - `POST /sign` — firma de subidas a Cloudinary (`WORKER_URL` en `index.html`)
 
