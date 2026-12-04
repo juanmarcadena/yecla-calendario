@@ -48,6 +48,8 @@
   .btn:disabled{opacity:.55;cursor:default;filter:none}
   .btn:focus-visible,.sel:focus-visible,.matchsel:focus-visible,.pl:focus-visible{outline:3px solid var(--blue-lt);outline-offset:2px}
 
+  #pitchWrap .slot{touch-action:none;cursor:grab}
+  #pitchWrap .slot.dragging{cursor:grabbing}
   #pitchWrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.4)}
   svg{display:block;width:100%;height:auto}
 
@@ -109,7 +111,7 @@
     <button class="btn" id="shareBtn">📲 Compartir</button>
     <button class="btn" id="dlBtn">⬇️ Descargar</button>
   </div>
-  <p class="hint">Guardar la deja fija para todo el equipo y aparece en el partido. Compartir manda la imagen al grupo.</p>
+  <p class="hint">Toca un círculo para elegir jugador · arrástralo para moverlo a donde quieras.<br>Guardar la deja fija para todo el equipo y aparece en el partido. Compartir manda la imagen al grupo.</p>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Elegir jugador">
@@ -134,7 +136,7 @@
   var LINEUPS={};            // from server: {base:{formation,assign,at}, "3":{...}}
   var FIXTURES=[];           // from server: [{j,date,opp,time,field}]
   var sel="base";            // current selection key ("base" or jornada number as string)
-  var formation="4-3-3", assign={}, currentSlot=null, dirty=false, PIN=null;
+  var formation="4-3-3", assign={}, pos={}, currentSlot=null, dirty=false, PIN=null;
   var savedPref=null; try{ savedPref=localStorage.getItem("peyoteros_lineup_sel"); }catch(e){}  // read before any render writes it
 
   var $=function(id){return document.getElementById(id);};
@@ -142,17 +144,17 @@
 
   /* ---- selection + drafts ---- */
   function loadDraft(k){ try{ return JSON.parse(localStorage.getItem(draftKey(k))||"null"); }catch(e){ return null; } }
-  function saveDraft(){ try{ localStorage.setItem(draftKey(sel), JSON.stringify({formation:formation,assign:assign})); }catch(e){} }
+  function saveDraft(){ try{ localStorage.setItem(draftKey(sel), JSON.stringify({formation:formation,assign:assign,pos:pos})); }catch(e){} }
   function clearDraft(k){ try{ localStorage.removeItem(draftKey(k)); }catch(e){} }
 
   function loadSelection(k){
     sel=k;
     try{ localStorage.setItem("peyoteros_lineup_sel", k); }catch(e){}
     var draft=loadDraft(k);
-    if(draft){ formation=FORMATIONS[draft.formation]?draft.formation:"4-3-3"; assign=draft.assign||{}; dirty=true; }
-    else if(LINEUPS[k]){ formation=FORMATIONS[LINEUPS[k].formation]?LINEUPS[k].formation:"4-3-3"; assign=Object.assign({},LINEUPS[k].assign||{}); dirty=false; }
-    else if(k!=="base" && LINEUPS.base){ formation=FORMATIONS[LINEUPS.base.formation]?LINEUPS.base.formation:"4-3-3"; assign=Object.assign({},LINEUPS.base.assign||{}); dirty=false; } // prefill from base
-    else { formation="4-3-3"; assign={}; dirty=false; }
+    if(draft){ formation=FORMATIONS[draft.formation]?draft.formation:"4-3-3"; assign=draft.assign||{}; pos=draft.pos||{}; dirty=true; }
+    else if(LINEUPS[k]){ formation=FORMATIONS[LINEUPS[k].formation]?LINEUPS[k].formation:"4-3-3"; assign=Object.assign({},LINEUPS[k].assign||{}); pos=Object.assign({},LINEUPS[k].pos||{}); dirty=false; }
+    else if(k!=="base" && LINEUPS.base){ formation=FORMATIONS[LINEUPS.base.formation]?LINEUPS.base.formation:"4-3-3"; assign=Object.assign({},LINEUPS.base.assign||{}); pos=Object.assign({},LINEUPS.base.pos||{}); dirty=false; } // prefill from base
+    else { formation="4-3-3"; assign={}; pos={}; dirty=false; }
     $("formation").value=formation;
     render();
     updateStatus();
@@ -207,8 +209,26 @@
 
   /* ---- pitch ---- */
   function render(){
-    $("pitchWrap").innerHTML=PEYO.pitchSVG(formation, assign, {interactive:true});
-    document.querySelectorAll(".slot").forEach(function(g){ g.addEventListener("click",function(){ openSheet(+g.dataset.i); }); });
+    $("pitchWrap").innerHTML=PEYO.pitchSVG(formation, assign, {interactive:true, pos:pos});
+    var svg=$("pitch");
+    document.querySelectorAll(".slot").forEach(function(g){ dragSlot(svg,g); });
+  }
+  // tap = pick player; drag = move the circle anywhere on the pitch (saved as pos[i] = [x, y%])
+  function dragSlot(svg,g){
+    var i=+g.dataset.i, start=null, moved=false;
+    g.addEventListener("touchstart",function(e){ e.preventDefault(); },{passive:false}); // no page scroll while dragging
+    g.addEventListener("pointerdown",function(e){ start={x:e.clientX,y:e.clientY}; moved=false; try{ g.setPointerCapture(e.pointerId); }catch(_){} });
+    g.addEventListener("pointermove",function(e){
+      if(!start || (!moved && Math.hypot(e.clientX-start.x,e.clientY-start.y)<6)) return;
+      moved=true; g.classList.add("dragging");
+      var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; pt=pt.matrixTransform(svg.getScreenCTM().inverse());
+      var x=Math.max(6,Math.min(PEYO.W-6,pt.x)), y=Math.max(14,Math.min(PEYO.H-16,pt.y));
+      g.setAttribute("transform","translate("+x+","+y+")");
+      pos[i]=[Math.round(x*10)/10, Math.round(y/PEYO.H*1000)/10];
+    });
+    function end(){ if(!start) return; start=null; g.classList.remove("dragging"); if(moved) markDirty(); }
+    g.addEventListener("pointerup",function(){ var tap=start&&!moved; end(); if(tap) openSheet(i); });
+    g.addEventListener("pointercancel",end);
   }
   function markDirty(){ dirty=true; saveDraft(); updateStatus(); }
 
@@ -244,11 +264,11 @@
   $("sheetClose").onclick=closeSheet;
   $("sheet").addEventListener("click",function(e){ if(e.target.id==="sheet") closeSheet(); });
   $("removeBtn").onclick=function(){ if(currentSlot!=null){ delete assign[currentSlot]; closeSheet(); render(); markDirty(); } };
-  $("clearBtn").onclick=function(){ assign={}; render(); markDirty(); };
+  $("clearBtn").onclick=function(){ assign={}; pos={}; render(); markDirty(); };
 
   Object.keys(FORMATIONS).forEach(function(f){ var o=document.createElement("option"); o.value=f; o.textContent=f; $("formation").appendChild(o); });
   $("formation").value=formation;
-  $("formation").onchange=function(e){ formation=e.target.value; render(); markDirty(); };
+  $("formation").onchange=function(e){ formation=e.target.value; pos={}; render(); markDirty(); };
   $("matchSel").onchange=function(e){ loadSelection(e.target.value); };
 
   /* ---- save to team (val, PIN-gated) ---- */
@@ -257,7 +277,7 @@
     if(!PIN){ var p=prompt("PIN del equipo para guardar la alineación:"); if(p===null) return; PIN=p.trim(); }
     var btn=$("saveBtn"), old=btn.textContent; btn.textContent="Guardando…"; btn.disabled=true;
     fetch(DATA_URL,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({password:PIN, lkey:sel, lineup:{formation:formation, assign:assign}})})
+      body:JSON.stringify({password:PIN, lkey:sel, lineup:{formation:formation, assign:assign, pos:pos}})})
       .then(function(r){ if(r.status===401) throw new Error("pin"); if(!r.ok) throw new Error("bad"); return r.json(); })
       .then(function(d){
         LINEUPS=d.lineups||{};

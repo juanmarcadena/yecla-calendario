@@ -607,7 +607,7 @@
     meta.push(PEYO.count(lu.assign)+" titulares");
     if(lu.at){ try{ meta.push("actualizada "+new Date(lu.at).toLocaleDateString("es-MX",{day:"numeric",month:"short"})); }catch(e){} }
     document.getElementById("luMeta").textContent=meta.join(" · ");
-    document.getElementById("luPitch").innerHTML=PEYO.pitchSVG(lu.formation, lu.assign, {});
+    document.getElementById("luPitch").innerHTML=PEYO.pitchSVG(lu.formation, lu.assign, {pos:lu.pos});
     document.getElementById("luEdit").href="alineacion.html#j="+j;
     luModal.classList.add("show");
   }
