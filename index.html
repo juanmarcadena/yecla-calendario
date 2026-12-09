@@ -442,11 +442,11 @@
   // Scraped league standings (ADECMAC). Set to enable the full division table.
   var LEAGUE_URL = "league.json";
 
-  // Build subscribe links. If DATA_URL is set, the calendar comes live from there
-  // (so entered results show up in past-game events); otherwise the static file.
+  // Build subscribe links to the static file on GitHub Pages: the Mac backend republishes it
+  // whenever a result is saved, and it stays up while the Mac is asleep or offline.
   var base = location.href.replace(/index\.html.*$/,"").replace(/[?#].*$/,"");
   if(!base.endsWith("/")) base += "/";
-  var https = DATA_URL ? (DATA_URL.replace(/\/$/,"") + "/peyoteros.ics") : (base + "yecla-clausura-2026.ics");
+  var https = base + "yecla-clausura-2026.ics";
   var webcal = https.replace(/^https?:/,"webcal:");
   document.getElementById("download").href = https;
   document.getElementById("apple").href = webcal;
