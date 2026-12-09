@@ -17,28 +17,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:yecla-clausura2026-j1@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20260822T130000
 DTEND;TZID=America/Mexico_City:20260822T143000
-SUMMARY:⚽ Peyoteros vs Segovia (J1)
+SUMMARY:✅ Peyoteros 1–5 Segovia (J1)
 LOCATION:Campo 6 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 1 — Segunda División Clausura 2026\nCampo 6\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1020M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Segovia (J1)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Segovia (J1)
-END:VALARM
+DESCRIPTION:Jornada 1 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 1–5 Segovia\nCampo 6\n📍 https://maps.app.goo.gl/B4cWEG
+ ksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j2@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;VALUE=DATE:20260829
 DTEND;VALUE=DATE:20260830
 SUMMARY:😴 Descanso — Peyoteros no juega (J2)
@@ -47,112 +38,67 @@ DESCRIPTION:Jornada 2: semana de descanso.
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j3@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20260905T110000
 DTEND;TZID=America/Mexico_City:20260905T123000
-SUMMARY:⚽ Peyoteros vs Almería (J3)
+SUMMARY:✅ Peyoteros 3–1 Almería (J3)
 LOCATION:Campo 1 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 3 — Segunda División Clausura 2026\nCampo 1\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT900M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Almería (J3)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Almería (J3)
-END:VALARM
+DESCRIPTION:Jornada 3 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 3–1 Almería\nCampo 1\n📍 https://maps.app.goo.gl/B4cWE
+ GksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j4@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20260912T090000
 DTEND;TZID=America/Mexico_City:20260912T103000
-SUMMARY:⚽ Peyoteros vs Canarias (J4)
+SUMMARY:✅ Peyoteros 2–2 Canarias (J4)
 LOCATION:Campo 2 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 4 — Segunda División Clausura 2026\nCampo 2\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT780M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Canarias (J4)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Canarias (J4)
-END:VALARM
+DESCRIPTION:Jornada 4 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 2–2 Canarias\nCampo 2\n📍 https://maps.app.goo.gl/B4cWE
+ GksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j5@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20260919T090000
 DTEND;TZID=America/Mexico_City:20260919T103000
-SUMMARY:⚽ Peyoteros vs Euskal Herria (J5)
+SUMMARY:✅ Peyoteros 3–4 Euskal Herria (J5)
 LOCATION:Campo 1 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 5 — Segunda División Clausura 2026\nCampo 1\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT780M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Euskal Herria (J5)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Euskal Herria (J5)
-END:VALARM
+DESCRIPTION:Jornada 5 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 3–4 Euskal Herria\nCampo 1\n📍 https://maps.app.goo.gl/
+ B4cWEGksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j6@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20260926T110000
 DTEND;TZID=America/Mexico_City:20260926T123000
-SUMMARY:⚽ Peyoteros vs Mixcoac (J6)
+SUMMARY:✅ Peyoteros 1–1 Mixcoac (J6)
 LOCATION:Campo 8 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 6 — Segunda División Clausura 2026\nCampo 8\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT900M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Mixcoac (J6)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Mixcoac (J6)
-END:VALARM
+DESCRIPTION:Jornada 6 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 1–1 Mixcoac\nCampo 8\n📍 https://maps.app.goo.gl/B4cWEG
+ ksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j7@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261003T090000
 DTEND;TZID=America/Mexico_City:20261003T103000
-SUMMARY:⚽ Peyoteros vs Triana (J7)
+SUMMARY:✅ Peyoteros 2–3 Triana (J7)
 LOCATION:Campo 3 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 7 — Segunda División Clausura 2026\nCampo 3\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT780M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Triana (J7)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Triana (J7)
-END:VALARM
+DESCRIPTION:Jornada 7 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 2–3 Triana\nCampo 3\n📍 https://maps.app.goo.gl/B4cWEGk
+ sTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j8@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261010T090000
 DTEND;TZID=America/Mexico_City:20261010T103000
 SUMMARY:⚽ Peyoteros vs Villareal (J8)
@@ -173,114 +119,69 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j9@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261017T090000
 DTEND;TZID=America/Mexico_City:20261017T103000
-SUMMARY:⚽ Peyoteros vs Matalascañas (J9)
+SUMMARY:✅ Peyoteros 3–5 Matalascañas (J9)
 LOCATION:Campo 3 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 9 — Segunda División Clausura 2026\nCampo 3\n📍 
- https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT780M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Matalascañas (J9)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Matalascañas (J9)
-END:VALARM
+DESCRIPTION:Jornada 9 — Segunda División Clausura 2026\nResultado fina
+ l: Peyoteros 3–5 Matalascañas\nCampo 3\n📍 https://maps.app.goo.gl/
+ B4cWEGksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j10@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261024T090000
 DTEND;TZID=America/Mexico_City:20261024T103000
-SUMMARY:⚽ Peyoteros vs Amorebieta (J10)
+SUMMARY:✅ Peyoteros 1–3 Amorebieta (J10)
 LOCATION:Campo 6 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 10 — Segunda División Clausura 2026\nCampo 6\n📍
-  https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT780M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Amorebieta (J10)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Amorebieta (J10)
-END:VALARM
+DESCRIPTION:Jornada 10 — Segunda División Clausura 2026\nResultado fin
+ al: Peyoteros 1–3 Amorebieta\nCampo 6\n📍 https://maps.app.goo.gl/B4
+ cWEGksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j11@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261031T110000
 DTEND;TZID=America/Mexico_City:20261031T123000
-SUMMARY:⚽ Peyoteros vs Pamplona (J11)
+SUMMARY:✅ Peyoteros 2–1 Pamplona (J11)
 LOCATION:Campo 1 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 11 — Segunda División Clausura 2026\nCampo 1\n📍
-  https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT900M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Pamplona (J11)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Pamplona (J11)
-END:VALARM
+DESCRIPTION:Jornada 11 — Segunda División Clausura 2026\nResultado fin
+ al: Peyoteros 2–1 Pamplona\nCampo 1\n📍 https://maps.app.goo.gl/B4cW
+ EGksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j12@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261107T090000
 DTEND;TZID=America/Mexico_City:20261107T103000
-SUMMARY:⚽ Peyoteros vs Málaga (J12)
+SUMMARY:✅ Peyoteros 2–0 Málaga (J12)
 LOCATION:Campo 8 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 12 — Segunda División Clausura 2026\nCampo 8\n📍
-  https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT780M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Málaga (J12)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Málaga (J12)
-END:VALARM
+DESCRIPTION:Jornada 12 — Segunda División Clausura 2026\nResultado fin
+ al: Peyoteros 2–0 Málaga\nCampo 8\n📍 https://maps.app.goo.gl/B4cWE
+ GksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j13@adecmac
-DTSTAMP:20260826T225037Z
+DTSTAMP:20261209T192314Z
 DTSTART;TZID=America/Mexico_City:20261121T110000
 DTEND;TZID=America/Mexico_City:20261121T123000
-SUMMARY:⚽ Peyoteros vs Sahara (J13)
+SUMMARY:✅ Peyoteros 1–1 Sahara (J13)
 LOCATION:Campo 2 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
-DESCRIPTION:Jornada 13 — Segunda División Clausura 2026\nCampo 2\n📍
-  https://maps.app.goo.gl/B4cWEGksTeKQV8dq7
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT900M
-DESCRIPTION:Mañana: ⚽ Peyoteros vs Sahara (J13)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:En 2 horas: ⚽ Peyoteros vs Sahara (J13)
-END:VALARM
+DESCRIPTION:Jornada 13 — Segunda División Clausura 2026\nResultado fin
+ al: Peyoteros 1–1 Sahara\nCampo 2\n📍 https://maps.app.goo.gl/B4cWEG
+ ksTeKQV8dq7
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j14@adecmac
-DTSTAMP:20260826T225037Z
-DTSTART;TZID=America/Mexico_City:20261128T110000
-DTEND;TZID=America/Mexico_City:20261128T123000
+DTSTAMP:20261209T192314Z
+DTSTART;TZID=America/Mexico_City:20261205T110000
+DTEND;TZID=America/Mexico_City:20261205T123000
 SUMMARY:⚽ Peyoteros vs Palma (J14)
 LOCATION:Campo 3 — Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
@@ -299,9 +200,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:yecla-clausura2026-j15@adecmac
-DTSTAMP:20260826T225037Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
+DTSTAMP:20261209T192314Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:⚽ Peyoteros vs Cantabria (J15) — hora TBD
 LOCATION:Campos de Fútbol Rancho Viejo
 GEO:19.259456;-99.247600
